@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}All complaints — Admin{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+  <h1 class="h3 fw-semibold mb-0">All Complaints</h1>
+
+  <form method="post" action="{{ url_for('admin.process_next') }}">
+    <button type="submit" class="btn btn-success shadow-sm">
+      Process Next
+    </button>
+  </form>
+</div>
+
+<div class="card shadow-sm mb-4 border-0">
+  <div class="card-body">
+    <form class="row g-3 align-items-end" method="get" action="{{ url_for('admin.complaints') }}">
+
+  <div class="col-md-3">
+    <label class="form-label small">Priority</label>
+    <select class="form-select" name="priority" onchange="this.form.submit()">
+      <option value="">All</option>
+      <option value="High" {% if filter_priority == 'High' %}selected{% endif %}>High</option>
+      <option value="Medium" {% if filter_priority == 'Medium' %}selected{% endif %}>Medium</option>
+      <option value="Low" {% if filter_priority == 'Low' %}selected{% endif %}>Low</option>
+    </select>
+  </div>
+
+  <div class="col-md-auto">
+    <a class="btn btn-outline-secondary" href="{{ url_for('admin.complaints') }}">Reset</a>
+  </div>
+
+</form>
+
+  </div>
+</div>
+
+<div class="card shadow-sm border-0 table-responsive">
+
+<table class="table table-hover align-middle mb-0 modern-table">
+
+<thead>
+<tr>
+  <th>ID</th>
+  <th>User</th>
+  <th>Title</th>
+  <th>Description</th>
+  <th>Priority</th>
+  <th>Status</th>
+  <th>Updated</th>
+  <th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for c in complaints %}
+
+<tr>
+
+<td>{{ c.id }}</td>
+
+<td>
+  <strong>{{ c.user.name }}</strong><br>
+  <small class="text-muted">{{ c.user.email }}</small>
+</td>
+
+<td>{{ c.title }}</td>
+
+<td>
+<button 
+class="btn btn-sm btn-outline-primary"
+data-bs-toggle="modal"
+data-bs-target="#desc{{ c.id }}">
+View
+</button>
+</td>
+
+<td>
+  {% if c.priority == 'High' %}
+    <span class="badge bg-danger">High</span>
+  {% elif c.priority == 'Low' %}
+    <span class="badge bg-secondary">Low</span>
+  {% else %}
+    <span class="badge bg-warning text-dark">Medium</span>
+  {% endif %}
+</td>
+
+<td><span class="badge bg-light text-dark">{{ c.status }}</span></td>
+
+<td class="small text-muted">
+  {{ c.updated_at.strftime('%Y-%m-%d %H:%M') if c.updated_at else '—' }}
+</td>
+
+<td>
+  <form method="post" action="{{ url_for('admin.update_status', complaint_id=c.id) }}" class="d-flex gap-2 flex-wrap">
+    <select name="status" class="form-select form-select-sm">
+      <option value="Pending" {% if c.status == 'Pending' %}selected{% endif %}>Pending</option>
+      <option value="In Progress" {% if c.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+      <option value="Resolved" {% if c.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+    </select>
+    <button class="btn btn-sm btn-primary">Save</button>
+  </form>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+</div>
+
+<!-- All Modals Outside Table -->
+
+{% for c in complaints %}
+
+<div class="modal fade" id="desc{{ c.id }}" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+
+<div class="modal-header">
+<h5 class="modal-title">Complaint Description</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<p class="mb-0">{{ c.description }}</p>
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+</div>
+
+</div>
+</div>
+</div>
+{% endfor %}
+
+{% if not complaints %}
+
+<div class="text-center text-muted py-5">
+  No complaints found
+</div>
+{% endif %}
+
+{% endblock %}
+

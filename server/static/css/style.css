@@ -1,0 +1,125 @@
+/* ================= GLOBAL RESET ================= */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  backdrop-filter: blur(10px);
+}
+
+/* ================= CARDS ================= */
+.card {
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ================= FORMS ================= */
+.form-control,
+.form-select {
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* ================= STATS ================= */
+.stat-card {
+  border-left: 4px solid #0d6efd;
+}
+
+.stat-card.warning { border-color: #ffc107; }
+.stat-card.success { border-color: #198754; }
+.stat-card.primary { border-color: #0d6efd; }
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* ================= TABLE ================= */
+.modern-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.modern-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+/* ================= UTILITIES ================= */
+.min-vh-75 {
+  min-height: 75vh;
+}
+
+@media (max-width: 768px) {
+  .table {
+    font-size: 0.85rem;
+  }
+}
+
+/* ================= LOGIN PAGE ================= */
+
+.login-bg {
+  min-height: calc(100vh - 56px); /* navbar height */
+  width: 100%;
+  background: url("/static/images/login-bg.jpg") no-repeat center center;
+  background-size: cover;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+/* Overlay */
+.login-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+}
+
+/* Wrapper */
+.login-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+/* Glass Card */
+.login-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .login-wrapper {
+    padding: 15px;
+  }
+}
+
